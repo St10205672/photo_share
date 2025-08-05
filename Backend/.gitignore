@@ -1,0 +1,9 @@
+#ignore node modules
+node_modules/
+#enviroment variables
+.env
+#any env with a dot will not be pushed
+.ennv.*
+
+//certificate files or you can just say certs
+*.pem  
