@@ -1,8 +1,9 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import fs from'fs';
-import https from'https'
+import https from 'https'
 import mongoose from 'mongoose';
+import routes from './routes/index.js';
 
 
 
@@ -18,10 +19,8 @@ const MONGODB_URI = 'mongodb://localhost:27017/photoshare'
 //Middleware to parse JSON bodies
 app.use(express.json());
 
-//Add basic route
-app.get('/',( req, res ) => {
-    res.send('Welcome to Photoshare API');
-});
+//routes
+app.use('/api',routes)
 
 //use mkcert-generated certificates for HTTPS
 const Options = {
